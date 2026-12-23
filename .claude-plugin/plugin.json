@@ -1,0 +1,17 @@
+{
+  "name": "erge-skills",
+  "version": "0.1.0",
+  "description": "Skills from the channel 疯言疯语的二哥. First one: bookmark-atlas, which turns years of Chrome bookmarks into an archive page and trims the bookmark bar.",
+  "author": {
+    "name": "cafetalk",
+    "url": "https://github.com/cafetalk"
+  },
+  "homepage": "https://github.com/cafetalk/erge-skills",
+  "repository": "https://github.com/cafetalk/erge-skills",
+  "license": "MIT",
+  "keywords": [
+    "bookmarks",
+    "chrome",
+    "skills"
+  ]
+}

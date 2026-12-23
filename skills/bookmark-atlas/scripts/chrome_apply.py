@@ -4,10 +4,9 @@
 Chrome's own bookmarks API is the only write path that is safe with bookmark sync on:
 editing the Bookmarks file gets merged back from the server, and AppleScript `make` crashed Chrome (2026-12-23).
 """
-import json, os, sys
+import json, os, shutil, sys
 import classify as C
 
-TOOL = os.path.dirname(os.path.abspath(__file__))
 D = C.data_dir(next((sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == '--data'), None))
 RULES = C.load_rules(D)
 
@@ -49,8 +48,11 @@ def main():
         if '-v' in sys.argv:
             for i in f['items']: print('      ·', i['t'][:60])
     if '--write' in sys.argv:
-        open(TOOL + '/chrome-apply/plan.js', 'w').write('const PLAN = ' + json.dumps(p, ensure_ascii=False) + ';\n')
-        print('wrote chrome-apply/plan.js')
+        # The extension is loaded from the data directory, not from the skill: its path must survive a skill update or reinstall.
+        ext = D + '/chrome-apply'
+        shutil.copytree(C.SKILL + '/chrome-apply', ext, dirs_exist_ok=True)
+        open(ext + '/plan.js', 'w').write('const PLAN = ' + json.dumps(p, ensure_ascii=False) + ';\n')
+        print('extension with this plan is at', ext)
 
 
 if __name__ == '__main__':

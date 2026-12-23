@@ -13,7 +13,6 @@ import argparse, collections, concurrent.futures as cf, datetime, hashlib, json,
 from urllib.parse import urlparse
 import classify as C
 
-TOOL = os.path.dirname(os.path.abspath(__file__))
 D = C.data_dir(next((sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == '--data'), None))  # the owner's data, never inside the tool
 RULES = C.load_rules(D)
 LIB, GUIDE = D + '/library.json', D + '/guide.json'
@@ -384,7 +383,7 @@ def build(lib, public=False):
     guide = json.load(open(GUIDE)) if os.path.exists(GUIDE) else None
     data = dict(brand=RULES.BRAND, tags=RULES.TAG, eras=RULES.ERAS, round=lib.get('round', ''), folder_order=lib.get('folder_order'), items=items, cats=cats, total=sum(e['saves'] for e in lib['entries'].values()), today=TODAY,
                 checked=max((e['checked'] for e in lib['entries'].values()), default=''), guide=guide)
-    render = lambda d: open(TOOL + '/template.html').read().replace('/*DATA*/', json.dumps(d, ensure_ascii=False).replace('</', '<\\/'))
+    render = lambda d: open(C.SKILL + '/assets/template.html').read().replace('/*DATA*/', json.dumps(d, ensure_ascii=False).replace('</', '<\\/'))
     open(D + '/index.html', 'w').write(render(data))
     if public:
         os.makedirs(D + '/public', exist_ok=True)
@@ -397,10 +396,18 @@ def build(lib, public=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true'); ap.add_argument('--build', action='store_true')
+    ap.add_argument('--preflight', action='store_true', help='say what a run reads and writes, then stop')
     ap.add_argument('--ai-export', action='store_true', help='write ai-request.md, the file to hand to any chat AI');
     ap.add_argument('--ai-import', nargs='+', metavar='FILE', help='merge the JSON the AI sent back, then rebuild');
     ap.add_argument('--patch'); ap.add_argument('--public', action='store_true', help='also write public/index.html, the redacted page'); ap.add_argument('--data', help='data directory (default: $BOOKMARK_ATLAS_DATA or ../bookmark-atlas-data)'); ap.add_argument('--bookmarks', default=CHROME + '/Bookmarks')
     a = ap.parse_args()
+    if a.preflight:
+        n = lambda p: f"{p}  ({'found' if os.path.exists(p) else 'missing'})"
+        print('reads :', n(a.bookmarks), '\n        ', n(CHROME + '/History'), '(copied to a temp file, visit counts only)')
+        print('writes:', D, '(library.json, backups/, index.html; nothing outside this directory)')
+        print('network: one request per bookmarked URL to see whether it still answers; nothing about you is sent anywhere')
+        print('Chrome : never written by this script; only the chrome-apply extension changes bookmarks, when you press its button')
+        return
     lib = load_lib()
     if not a.build:
         stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')  # one file per run, a later run must never overwrite an earlier backup

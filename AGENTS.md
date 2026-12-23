@@ -1,51 +1,8 @@
-# bookmark-atlas, the part an agent does
+# Working in this repo
 
-For any coding agent that can run commands in this folder (Claude Code, Codex, DeepSeek Harness, Cursor, ...). When the user says something like "整理我的书签", "更新书签" or "tidy my bookmarks", this is the procedure.
+A collection of agent skills. Each one is self-contained under `skills/<name>/`: `SKILL.md` (what an agent reads at run time), `README.md` (for people), plus whatever it runs (`scripts/`, `assets/`).
 
-The scripts handle reading Chrome, probing URLs, building the page and writing back through the extension. You do the judgment: the taxonomy, the classification, the diagnosis, and walking the user through the round. Read `README.md` for the commands and the data directory layout.
-
-## Rules that are not negotiable
-
-- Never write bookmarks by editing Chrome's `Bookmarks` file or through AppleScript. Only the `chrome-apply` extension writes. The user loads it and presses the button; you do not.
-- Nothing is removed from Chrome until the user has seen the plan and said yes. State how many bookmarks leave Chrome.
-- The data directory is private. Do not send its contents anywhere and do not push it unless the user asks; if they do, it goes to a private repository.
-- After the extension runs, verify by reading the live `Bookmarks` file against `chrome-apply/plan.js`, then run `sync.py` again.
-
-## First round for a new user
-
-1. Run `python3 sync.py --check`. Everything lands in one catch-all category. That is expected.
-2. Run `python3 sync.py --build --ai-export` and read `ai-request.md` in the data directory. It is the whole library in a compact form, one bookmark per line, with intranet entries reduced to their folder and credential parameters removed. It also states the JSON you are to produce.
-3. Design the taxonomy from what is actually there: at most 8 top-level categories with ids `A` to `H`, sub-categories `A1`, `A2`, and so on. Let the user's own folders and the shape of the data lead. Do not copy another person's taxonomy.
-4. Write your answer as JSON files in the data directory (split it over several files if it is long) and run `python3 sync.py --build --ai-import FILE [FILE ...]`. It reports how many bookmarks are still without a category; keep going until that is 0.
-5. Show the page. Offer a few versions of `title` and `tagline` and let the user pick.
-
-The taxonomy ends up in `taxonomy.json`, plain data. From then on a new bookmark takes the category of its neighbours (same folder, then same site); correct the ones that land wrong with a patch: `{"cat": {"<url>": "<sub id>"}}` through `sync.py --patch`.
-
-`taxonomy.json` may also carry `brand` (the fixed name on the page), `eras` (`[[label, 'YYYY-MM', 'YYYY-MM'], ...]`, bands on the star map) and `public_drop_cats` (top-level ids the public page leaves out).
-
-A user who wants keyword rules, their own keep defaults, or host patterns to hide from the public page can write `my_rules.py` in the data directory by hand (`classify(r)`, `default_keep(u, e)`, `INTRA_SUFFIX`, `PUBLIC_DROP_HOSTS`). It is optional and it is code the tool will execute, so do not generate it unasked.
-
-## Every round
-
-1. `python3 sync.py --check`, then review the newly added entries' categories.
-2. Rewrite `guide.json` from this round's numbers.
-3. Let the user decide on the page, collect the decisions (the exported file, usually in Downloads), `sync.py --patch`.
-4. `python3 chrome_apply.py --write -v`, show the tree and the count leaving Chrome, wait for a yes.
-5. The user opens the extension page and presses the button. Verify, then `sync.py`.
-
-Things worth pointing out to the user each round: kept bookmarks they have not opened since the previous round, and newly dead links.
-
-## guide.json
-
-```json
-{"date": "YYYY-MM-DD", "title": "...", "tagline": "...", "verdict": "...",
- "findings": [{"t": "...", "d": "..."}], "rules": [{"t": "...", "d": "..."}]}
-```
-
-Every number in it must come from the data of this round; recompute, do not carry over. `title` and `tagline` should sound like the owner, not like a statistic. Offer a few versions and let them pick before changing the page.
-
-The diagnosis describes the whole library, work included, so the public page does not show it. If the user wants one there, write `guide.public.json` from the public subset only.
-
-## Public page
-
-`python3 sync.py --public` writes `public/index.html`. Before it goes anywhere, check what is in it: search the output for employer names, the user's own account names, internal hostnames, and credential-looking query parameters, and tell the user what you found.
+- A skill never stores user data inside its own directory; an update or reinstall replaces that directory.
+- No personal data, real names, employer names or internal hostnames in this repo. It is public.
+- Code, comments and log lines in English. User-facing copy may be Chinese.
+- Adding a skill: create `skills/<name>/`, add a row to the table in `README.md`.

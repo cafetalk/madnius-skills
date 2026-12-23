@@ -6,13 +6,12 @@ Everything personal (taxonomy, keyword rules, what to keep by default, what to h
 import importlib.util, os, re
 from urllib.parse import urlparse
 
-TOOL = os.path.dirname(os.path.abspath(__file__))
+SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the skill directory, wherever it got installed
 
 
 def data_dir(arg=None):
-    """--data, then $BOOKMARK_ATLAS_DATA, then a sibling `bookmark-atlas-data`, then ~/bookmark-atlas-data."""
-    sib = os.path.join(os.path.dirname(TOOL), 'bookmark-atlas-data')
-    d = arg or os.environ.get('BOOKMARK_ATLAS_DATA') or (sib if os.path.isdir(sib) else os.path.expanduser('~/bookmark-atlas-data'))
+    """--data, then $BOOKMARK_ATLAS_DATA, then ~/bookmark-atlas-data. Never inside the skill: an update would wipe it."""
+    d = arg or os.environ.get('BOOKMARK_ATLAS_DATA') or os.path.expanduser('~/bookmark-atlas-data')
     os.makedirs(os.path.join(d, 'backups'), exist_ok=True)
     return os.path.abspath(d)
 

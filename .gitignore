@@ -1,3 +1,3 @@
 __pycache__/
 *.tmp
-chrome-apply/plan.js
+.DS_Store
