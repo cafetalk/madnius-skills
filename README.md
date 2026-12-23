@@ -4,7 +4,7 @@
 
 | skill | 一句话 | 对助手说 |
 |---|---|---|
-| [chrome-bookmark-atlas](skills/chrome-bookmark-atlas/) | 给 14 年的收藏夹看个病：整理成档案页，清掉再也不会点开的 | 「整理我的书签」 |
+| [chrome-bookmark-atlas](skills/chrome-bookmark-atlas/) | Chrome 书签整理：分类、查死链、清理收藏夹，生成知识图谱和星图。给收藏夹做一次全面占星与清理 | 「整理我的书签」 |
 
 ## 安装
 
