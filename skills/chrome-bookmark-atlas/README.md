@@ -1,4 +1,4 @@
-# bookmark-atlas · 给收藏夹看个病
+# chrome-bookmark-atlas · 给收藏夹看个病
 
 > 存了就是看了，看了就是会了。
 
@@ -19,7 +19,7 @@ python3 scripts/sync.py --preflight
 ```
 
 - **读**：Chrome 的书签文件和访问记录（只取每个网址的访问次数和最近访问时间）。
-- **写**：只写你的数据目录，默认 `~/bookmark-atlas-data`。
+- **写**：只写你的数据目录，默认 `~/chrome-bookmark-atlas-data`。
 - **联网**：对每个书签网址发一次请求，看它还活着没有。不上传任何关于你的东西。
 - **改 Chrome**：脚本从不改。只有那个小扩展会改书签，而且只在你自己点了按钮之后。它先建好新的、核对数量，才删旧的。
 - **AI 看到什么**：你的助手会读到书签的标题、网址、文件夹和是否用过。内网地址只给它文件夹名，网址里像令牌的参数会先去掉。
@@ -33,7 +33,7 @@ python3 scripts/sync.py --preflight
 
 ## 你的数据不在这个仓库里
 
-所有个人内容放在一个单独的数据目录，默认是 `~/bookmark-atlas-data`，也可以用 `--data 目录` 或环境变量 `BOOKMARK_ATLAS_DATA` 指定。
+所有个人内容放在一个单独的数据目录，默认是 `~/chrome-bookmark-atlas-data`，也可以用 `--data 目录` 或环境变量 `BOOKMARK_ATLAS_DATA` 指定。
 
 | 文件 | 内容 |
 |---|---|

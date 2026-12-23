@@ -1,12 +1,12 @@
 ---
-name: bookmark-atlas
+name: chrome-bookmark-atlas
 description: "Turn years of Chrome bookmarks into an archive page (graph, star map, dead-link check, a diagnosis) and trim the bookmark bar to what is still used. Use for: 整理书签, 更新书签, 清理收藏夹, tidy my bookmarks, clean up Chrome bookmarks."
 license: MIT
 ---
 
-# bookmark-atlas
+# chrome-bookmark-atlas
 
-Works in any coding agent that can run commands (Claude Code, Codex, DeepSeek Harness, Cursor, ...). All commands below are run from this skill's directory; the scripts are in `scripts/`, the page template in `assets/`, the Chrome extension in `chrome-apply/`. The user's data never lives here: it is in `~/bookmark-atlas-data` unless `--data DIR` or `$BOOKMARK_ATLAS_DATA` says otherwise.
+Works in any coding agent that can run commands (Claude Code, Codex, DeepSeek Harness, Cursor, ...). All commands below are run from this skill's directory; the scripts are in `scripts/`, the page template in `assets/`, the Chrome extension in `chrome-apply/`. The user's data never lives here: it is in `~/chrome-bookmark-atlas-data` unless `--data DIR` or `$BOOKMARK_ATLAS_DATA` says otherwise.
 
 Before the first run, show the user `python3 scripts/sync.py --preflight`: it lists what will be read and written and touches nothing.
 

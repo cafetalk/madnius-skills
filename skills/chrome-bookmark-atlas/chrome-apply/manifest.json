@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bookmark Atlas · apply keep list",
   "version": "1.0",
-  "description": "Replaces the bookmark bar with the current keep list from bookmark-atlas. Click the icon to open the apply page.",
+  "description": "Replaces the bookmark bar with the current keep list from chrome-bookmark-atlas. Click the icon to open the apply page.",
   "permissions": ["bookmarks"],
   "background": { "service_worker": "bg.js" },
   "action": { "default_title": "Open the apply page" }

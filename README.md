@@ -4,7 +4,7 @@
 
 | skill | 一句话 | 对助手说 |
 |---|---|---|
-| [bookmark-atlas](skills/bookmark-atlas/) | 给 14 年的收藏夹看个病：整理成档案页，清掉再也不会点开的 | 「整理我的书签」 |
+| [chrome-bookmark-atlas](skills/chrome-bookmark-atlas/) | 给 14 年的收藏夹看个病：整理成档案页，清掉再也不会点开的 | 「整理我的书签」 |
 
 ## 安装
 

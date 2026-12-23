@@ -10,8 +10,8 @@ SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # the skill
 
 
 def data_dir(arg=None):
-    """--data, then $BOOKMARK_ATLAS_DATA, then ~/bookmark-atlas-data. Never inside the skill: an update would wipe it."""
-    d = arg or os.environ.get('BOOKMARK_ATLAS_DATA') or os.path.expanduser('~/bookmark-atlas-data')
+    """--data, then $BOOKMARK_ATLAS_DATA, then ~/chrome-bookmark-atlas-data. Never inside the skill: an update would wipe it."""
+    d = arg or os.environ.get('BOOKMARK_ATLAS_DATA') or os.path.expanduser('~/chrome-bookmark-atlas-data')
     os.makedirs(os.path.join(d, 'backups'), exist_ok=True)
     return os.path.abspath(d)
 
