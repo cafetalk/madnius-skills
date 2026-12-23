@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>书签整理</title>
+<style>
+body{margin:0;background:#070a14;color:#e9ecf5;font:15px/1.6 -apple-system,"PingFang SC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 24px 80px}
+h1{font-family:"Songti SC",serif;font-size:30px;margin:0 0 6px;color:#f4c66a}
+p{color:#a9b1c9;margin:6px 0}
+.box{background:#10162b;border:1px solid #222a47;border-radius:14px;padding:16px 20px;margin-top:18px}
+.box h2{font-size:15px;margin:0 0 8px;color:#f4c66a}
+.tree{font-size:13.5px;max-height:340px;overflow:auto}
+.tree div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree .f{color:#f4c66a;margin-top:6px}.tree .i{color:#a9b1c9;padding-left:18px}.tree .b{color:#e9ecf5}
+button{font:inherit;border-radius:10px;padding:9px 20px;cursor:pointer;border:1px solid #ff6b7a;background:rgba(255,107,122,.12);color:#ff6b7a;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+#log{white-space:pre-wrap;font:12.5px/1.6 "SF Mono",Menlo,monospace;color:#5eead4}
+#log .err{color:#ff6b7a}
+b.n{color:#f4c66a}
+</style></head><body><main>
+<h1>书签整理</h1>
+<p>把这个 Chrome 用户的书签换成保留清单。先建新的并核对数量，核对通过才删旧的。被删的都还在「我的互联网记忆」档案页里。</p>
+<div class="box"><h2>现在</h2><div id="now"></div></div>
+<div class="box"><h2>整理后</h2><div class="tree" id="tree"></div></div>
+<div class="box"><h2>这次从 Chrome 移走的（<span id="goneN">0</span>）</h2><div class="tree" id="gone" style="max-height:220px"></div></div>
+<div class="box"><h2>执行</h2><p id="warn"></p><button id="go" disabled>开始整理</button> <a id="bk" style="color:#5eead4;margin-left:14px"></a><div id="log" style="margin-top:12px"></div></div>
+</main><script src="plan.js"></script><script src="page.js"></script></body></html>
