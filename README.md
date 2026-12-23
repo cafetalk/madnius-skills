@@ -8,17 +8,21 @@
 
 ## 安装
 
-**Codex、DeepSeek Harness、Cursor、Gemini CLI 等支持 [Agent Skills](https://agentskills.io) 的助手：**
+**一条命令，Claude Code、Codex、Cursor、Gemini CLI 等几十种助手通用：**
 
 ```bash
 npx skills add cafetalk/madnius-skills -g
 ```
 
-**Claude Code：**
+它把 skill 放进 `~/.agents/skills/`，再链接给你电脑上装了的助手。需要 Node.js。安装器是 Vercel 的开源项目 [skills](https://github.com/vercel-labs/skills)。
+
+**DeepSeek Harness 等不在安装器名单里的助手：** 同一条命令装完后，让助手读 `~/.agents/skills/chrome-bookmark-atlas/SKILL.md`。
+
+**Claude Code 也可以当插件装：**
 
 ```
 /plugin marketplace add cafetalk/madnius-skills
-/plugin install madnius-skills
+/plugin install madnius-skills@madnius-skills
 ```
 
 **不想装任何东西：** 把仓库下载下来，在 `skills/` 下对应的文件夹里打开你的助手，让它先读 `SKILL.md`。
