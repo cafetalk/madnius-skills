@@ -1,6 +1,6 @@
-# chrome-bookmark-atlas · Chrome 书签整理：分类、查死链、清理收藏夹，生成知识图谱和星图
+# chrome-bookmark-atlas · Chrome 书签整理：分类、查死链、清理收藏夹
 
-> 给你的 Chrome 收藏夹做一次全面占星与清理。
+> 给你的 Chrome 收藏夹做一次全面占星与清理，生成知识图谱和星图。
 >
 > 存了就是看了，看了就是会了。
 
