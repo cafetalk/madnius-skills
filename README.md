@@ -1,4 +1,4 @@
-# 疯言疯语的二哥 · skills 合集
+# madnius-skills · 疯言疯语的二哥
 
 视频里做过的东西和一些奇思怪想，做成了可以直接装进 AI 编程助手的 skill。
 
@@ -11,14 +11,14 @@
 **Codex、DeepSeek Harness、Cursor、Gemini CLI 等支持 [Agent Skills](https://agentskills.io) 的助手：**
 
 ```bash
-npx skills add cafetalk/erge-skills -g
+npx skills add cafetalk/madnius-skills -g
 ```
 
 **Claude Code：**
 
 ```
-/plugin marketplace add cafetalk/erge-skills
-/plugin install erge-skills
+/plugin marketplace add cafetalk/madnius-skills
+/plugin install madnius-skills
 ```
 
 **不想装任何东西：** 把仓库下载下来，在 `skills/` 下对应的文件夹里打开你的助手，让它先读 `SKILL.md`。

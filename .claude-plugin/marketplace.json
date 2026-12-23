@@ -1,5 +1,5 @@
 {
-  "name": "erge-skills",
+  "name": "madnius-skills",
   "owner": {
     "name": "cafetalk",
     "url": "https://github.com/cafetalk"
@@ -9,12 +9,12 @@
   },
   "plugins": [
     {
-      "name": "erge-skills",
+      "name": "madnius-skills",
       "description": "Skills from the channel 疯言疯语的二哥. First one: bookmark-atlas, which turns years of Chrome bookmarks into an archive page and trims the bookmark bar.",
       "version": "0.1.0",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/cafetalk/erge-skills"
+      "homepage": "https://github.com/cafetalk/madnius-skills"
     }
   ]
 }
