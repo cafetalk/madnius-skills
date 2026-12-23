@@ -1,9 +1,6 @@
----
-name: bookmark-atlas
-description: Organize someone's Chrome bookmarks into an archive page and trim the bookmark bar to what they still use. Use when the user says things like "整理我的书签", "更新书签", "tidy my bookmarks".
----
-
 # bookmark-atlas, the part an agent does
+
+For any coding agent that can run commands in this folder (Claude Code, Codex, DeepSeek Harness, Cursor, ...). When the user says something like "整理我的书签", "更新书签" or "tidy my bookmarks", this is the procedure.
 
 The scripts handle reading Chrome, probing URLs, building the page and writing back through the extension. You do the judgment: the taxonomy, the classification, the diagnosis, and walking the user through the round. Read `README.md` for the commands and the data directory layout.
 
@@ -16,18 +13,17 @@ The scripts handle reading Chrome, probing URLs, building the page and writing b
 
 ## First round for a new user
 
-1. Run `python3 sync.py --check`. Without `my_rules.py` everything lands in one catch-all category. That is expected.
-2. Read `library.json` and design a taxonomy from what is actually there: at most 8 top-level categories with ids `A` to `H`, sub-categories `A1`, `A2`, and so on. Let the user's own folders and the shape of the data lead. Do not copy another person's taxonomy.
-3. Write `my_rules.py` in the data directory. It may define any of:
-   - `BRAND`: the fixed name on the page.
-   - `CATS`: `{'A': ('name', {'A1': 'sub name', ...}), ...}`.
-   - `classify(r)`: returns a sub-category id for `r = {path, name, url, added}`; `path` is the original folder with roots written as `BAR`, `OTHER`, `MOBILE`.
-   - `TAG`: one line per top-level category. `ERAS`: `[[label, 'YYYY-MM', 'YYYY-MM'], ...]` bands on the star map.
-   - `default_keep(u, e)`: first guess at what stays in Chrome.
-   - `INTRA_SUFFIX`: extra host suffixes that mean intranet.
-   - `PUBLIC_DROP_CATS`, `PUBLIC_DROP_HOSTS`: what the public page leaves out.
-4. Rules will not get everything right. Fix individual entries with a patch file: `{"cat": {"<url>": "<sub id>"}}` through `sync.py --patch`. Patched entries are marked manual and rules no longer touch them.
-5. Write `guide.json` (see below), run `sync.py --build`, show the page.
+1. Run `python3 sync.py --check`. Everything lands in one catch-all category. That is expected.
+2. Run `python3 sync.py --build --ai-export` and read `ai-request.md` in the data directory. It is the whole library in a compact form, one bookmark per line, with intranet entries reduced to their folder and credential parameters removed. It also states the JSON you are to produce.
+3. Design the taxonomy from what is actually there: at most 8 top-level categories with ids `A` to `H`, sub-categories `A1`, `A2`, and so on. Let the user's own folders and the shape of the data lead. Do not copy another person's taxonomy.
+4. Write your answer as JSON files in the data directory (split it over several files if it is long) and run `python3 sync.py --build --ai-import FILE [FILE ...]`. It reports how many bookmarks are still without a category; keep going until that is 0.
+5. Show the page. Offer a few versions of `title` and `tagline` and let the user pick.
+
+The taxonomy ends up in `taxonomy.json`, plain data. From then on a new bookmark takes the category of its neighbours (same folder, then same site); correct the ones that land wrong with a patch: `{"cat": {"<url>": "<sub id>"}}` through `sync.py --patch`.
+
+`taxonomy.json` may also carry `brand` (the fixed name on the page), `eras` (`[[label, 'YYYY-MM', 'YYYY-MM'], ...]`, bands on the star map) and `public_drop_cats` (top-level ids the public page leaves out).
+
+A user who wants keyword rules, their own keep defaults, or host patterns to hide from the public page can write `my_rules.py` in the data directory by hand (`classify(r)`, `default_keep(u, e)`, `INTRA_SUFFIX`, `PUBLIC_DROP_HOSTS`). It is optional and it is code the tool will execute, so do not generate it unasked.
 
 ## Every round
 

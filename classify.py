@@ -41,17 +41,27 @@ class Default:
     CATS = {'A': ('未分类', {'A1': '未分类'})}
     TAG, ERAS = {}, []
     PUBLIC_DROP_CATS, PUBLIC_DROP_HOSTS = [], None
-    classify = staticmethod(lambda r: 'A1')
+    classify = None       # None: a new bookmark takes the category of its neighbours (same folder, then same site)
     default_keep = None
 
 
 def load_rules(d):
-    """The owner's my_rules.py as a module; attributes it leaves out fall back to Default."""
+    """Defaults, then taxonomy.json (plain data, what any AI can hand back), then my_rules.py (hand-written Python, optional)."""
+    import json, types
+    r = types.SimpleNamespace(**{k: v for k, v in vars(Default).items() if not k.startswith('_')})
+    p = os.path.join(d, 'taxonomy.json')
+    if os.path.exists(p):
+        t = json.load(open(p))
+        if t.get('cats'):
+            r.CATS = {b: (v['name'], dict(v['subs'])) for b, v in t['cats'].items()}
+            r.TAG = {b: v.get('tag', '') for b, v in t['cats'].items()}
+        r.BRAND, r.ERAS = t.get('brand', r.BRAND), t.get('eras', r.ERAS)
+        r.PUBLIC_DROP_CATS = t.get('public_drop_cats', r.PUBLIC_DROP_CATS)
     p = os.path.join(d, 'my_rules.py')
-    if not os.path.exists(p): return Default
-    spec = importlib.util.spec_from_file_location('my_rules', p)
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    for k, v in vars(Default).items():
-        if not k.startswith('_') and not hasattr(m, k): setattr(m, k, v.__func__ if isinstance(v, staticmethod) else v)
-    INTRA_SUFFIX.extend(s for s in getattr(m, 'INTRA_SUFFIX', []) if s not in INTRA_SUFFIX)
-    return m
+    if os.path.exists(p):
+        spec = importlib.util.spec_from_file_location('my_rules', p)
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for k in vars(Default):
+            if not k.startswith('_') and hasattr(m, k): setattr(r, k, getattr(m, k))
+        INTRA_SUFFIX.extend(s for s in getattr(m, 'INTRA_SUFFIX', []) if s not in INTRA_SUFFIX)
+    return r
